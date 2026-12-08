@@ -1,130 +1,238 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Adam Dvořák - Student of MFF UK</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adam Dvořák - PhD student at MFF UK</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #222;
+  line-height: 1.45;
+}
+a { color: #1a5fb4; }
+a:hover { color: #0b3d80; }
+h1 { font-size: 24px; margin-bottom: 4px; }
+h2 { font-size: 18px; font-weight: normal; color: #555; margin-top: 0; }
+h3 {
+  font-size: 17px;
+  margin-top: 28px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd;
+}
+h4 { font-size: 15px; margin: 6px 0; }
+p { font-size: 14px; margin: 5px 0; }
+ul { list-style-type: disc; margin-left: 20px; }
 
-        h1 {
-            font-size: 24px;
-        }
-        h2 {
-            font-size: 18px;
-        }
-        h3 {
-            font-size: 16px;
-            margin-top: 10px;
-        }
-        p {
-            font-size: 14px;
-            margin: 5px 0;
-        }
-        ul {
-            list-style-type: disc;
-            margin-left: 20px;
-        }
-    </style>
+.header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.header img { width: 120px; border-radius: 10px; }
+
+.year { font-weight: bold; margin-top: 16px; }
+
+.grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.card {
+  flex: 1 1 260px;
+  max-width: 300px;
+  text-align: center;
+  background: #fafafa;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.card.wide { max-width: 100%; flex-basis: 100%; }
+.media {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #000;
+  border-radius: 6px;
+}
+.card.wide .media { height: auto; }
+.card.wide .media video { height: auto; }
+.media video, .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.caption { font-size: 13px; color: #444; margin-top: 8px; }
+.project {
+  background: #f4f7fb;
+  border-left: 4px solid #1a5fb4;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin: 12px 0;
+}
+</style>
 </head>
 <body>
-    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-        <div>
-            <h1>Adam Dvořák</h1>
-            <h2>Student of MFF UK</h2>
-        </div>
-        <img src="Foto.PNG" alt="Adam Dvořák" style="width: 120px; border-radius: 10px; margin-top: 0;">
+
+<div class="header">
+  <div>
+    <h1>Adam Dvořák</h1>
+    <h2>PhD student at MFF UK</h2>
+  </div>
+  <img src="Foto.PNG" alt="Adam Dvořák">
+</div>
+
+<div>
+  <h3>About me</h3>
+  <p>PhD student in Mathematical Modelling at Charles University | Interested in Continuum Mechanics, Thermodynamics, Mixture Theory, FEM Simulations &amp; Stochastic Differential Equation, Optimization</p>
+</div>
+
+<h3>CV</h3>
+<p>You can download my resume <a href="CV_Adam_Dvořák (1).pdf" target="_blank">here</a>.</p>
+
+<h3>Works</h3>
+
+<!-- ===================== ROCKET ENGINE ===================== -->
+<p class="year">2026 - Rocket engine simulations</p>
+
+<div class="project">
+  <p><b>Rámus 1 engine for Nebesa Aerospace</b> - simulation of the Rámus 1 rocket engine (N<sub>2</sub>O / ethanol, pintle injector) for Nebesa Aerospace s.r.o. The reacting flow in the combustion chamber and nozzle is computed by my own 3D LES (Large Eddy Simulation) solver in Firedrake (discontinuous Galerkin, 11.4 million unknowns on a 30° sector). The exhaust plume is computed by an axisymmetric RANS (Reynolds-Averaged Navier-Stokes) model with the Spalart-Allmaras turbulence model.</p>
+</div>
+
+<div class="grid">
+  <div class="card wide">
+    <h4>Rámus 1 - 3D LES</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="1Engine_LES_3D.mp4" type="video/mp4">
+      </video>
     </div>
-    <div style="padding-right: 150px;">
-        <h3>About me</h3>
-        <p>Master's student in Mathematical Modelling at Charles University | Interested in Continuum Mechanics, Thermodynamics, Mixture Theory, FEM Simulations & Stochastic Differential Equation, Optimization </p>
+    <p class="caption">Temperature, burning rate, mixture fraction, Mach number, pressure and vorticity in the chamber and nozzle.</p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h4>Detail - temperature</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="1Engine_LES_3D_detail_T.mp4" type="video/mp4">
+      </video>
     </div>
-    
-    <h3>CV</h3>
-    <p>You can download my resume <a href="CV_Adam_Dvořák (1).pdf" target="CV_Adam_Dvořák.pdf">here</a>.</p>
-    
-    <h3>Works</h3>
-    <p>2025 - FEM Simulation using Firedrake software: </p>
-   
-    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-
-
-        <div style="flex: 1; max-width: 300px; text-align: center;">
-            <h4>Phase-Field Method</h4>
-            <div style="width: 100%; height: 200px; overflow: hidden;">
-                <video width="100%" height="100%" style="object-fit: cover;" controls>
-                    <source src="1-OmegyVideo2.MOV" type="video/mp4">
-                </video>
-            </div>
-            <p style="margin-top: 8px;">
-                More details: <a href="BakaPrezentace1 (1).pdf" target="_blank">Omega PDF</a>
-            </p>
-        </div>
-        
-        <div style="flex: 1; max-width: 300px; text-align: center;">
-            <h4>LES - WALE Model</h4>
-            <div style="width: 100%; height: 200px; overflow: hidden;">
-                <video width="100%" height="100%" style="object-fit: cover;" controls>
-                    <source src="LES_WALE_Torus_Vorticity.mp4" type="video/mp4">
-                </video>
-            </div>
-            <p style="margin-top: 8px;">
-                More details: <a href="LES_WALE_model.pdf" target="_blank">LES PDF</a>
-            </p>
-        </div>
-        
-        <div style="flex: 1; max-width: 300px; text-align: center;">
-            <h4>Level-Set Method</h4>
-            <div style="width: 100%; height: 200px; overflow: hidden;">
-                <video width="100%" height="100%" style="object-fit: cover;" controls>
-                    <source src="FunnelSPDens.mp4" type="video/mp4">
-                </video>
-            </div>
-            <p style="margin-top: 8px;">
-                More details: <a href="Levelset.pdf" target="_blank">Level-Set PDF</a>
-            </p>
-        </div>
+    <p class="caption">Temperature at the injector, the wall impingement and the nozzle throat.</p>
+  </div>
+  <div class="card">
+    <h4>Detail - reaction zone</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="1Engine_LES_3D_detail_om.mp4" type="video/mp4">
+      </video>
     </div>
-
-    <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-
-
-        <div style="flex: 1; max-width: 300px; text-align: center;">
-            <h4>FSI - Monolitic Method</h4>
-            <div style="width: 100%; height: 200px; overflow: hidden;">
-                <video width="100%" height="100%" style="object-fit: cover;" controls>
-                    <source src="FSI_1.mp4" type="video/mp4">
-                </video>
-            </div>
-            <p style="margin-top: 8px;">
-                More details: <a href="FSI.pdf" target="_blank">FSI PDF</a>
-            </p>
-        </div>
-        
-        <div style="flex: 1; max-width: 300px; text-align: center;">
-            <h4>Boiling of Korteweg type fluid</h4>
-            <div style="width: 100%; height: 200px; overflow: hidden;">
-                <video width="100%" height="100%" style="object-fit: cover;" controls>
-                    <source src="Boiling2.mp4" type="video/mp4">
-                </video>
-            </div>
-        </div>
-        
+    <p class="caption">Where the mixture burns: injector, wall impingement and nozzle throat.</p>
+  </div>
+  <div class="card">
+    <h4>RANS - exhaust plume</h4>
+    <div class="media">
+      <a href="rans_motor_vytok_blizko.png" target="_blank">
+        <img src="rans_motor_vytok_blizko_nahled.png" alt="RANS simulation of the engine exhaust plume">
+      </a>
     </div>
+    <p class="caption">Steady RANS solution of the engine and its exhaust plume with shock diamonds (click for temperature, Mach number, mixture fraction and velocity).</p>
+  </div>
+</div>
 
+<div class="grid">
+  <div class="card">
+    <h4>TUM benchmark - flame</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="TUM_P3_plamen_chemdis_detaily_9-14ms.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">LES validation on the TUM (Technical University of Munich) GOX/GCH4 single-element combustor (12.7 million unknowns): flame temperature and burning rate, 9-14 ms.</p>
+  </div>
+  <div class="card">
+    <h4>Adjoint shape optimization</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="C360.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">Adjoint-based shape optimization of the fins of a supersonic rocket (3D Euler, Mach 1.63): the drag coefficient drops from 0.22 to 0.14.</p>
+  </div>
+</div>
 
+<!-- ===================== FIREDRAKE 2025 ===================== -->
+<p class="year">2025 - FEM Simulation using Firedrake software</p>
 
-    <p>2024 - Bacherol thesis, Phase-field modeling of metastable alloys <a href="BacherolThesisAdamDvorak (2).pdf" target="BacherolThesisAdamDvorak (2).pdf">BacherolThesis.pdf</a>.</p>
-    <p>2023 - Stochastic Differential Equation and Portfolio Optimization <a href="StochasticModels (5).pdf" target="StochasticModels (5).pdf">SDE.pdf</a>.</p>
-    <p>2022 - Student faculty grant, Stochastic Thermodynamics <a href="ProjektSFG (1).pdf" target="ProjektSFG (1).pdf">SFG.pdf</a>.</p>
-   
-    <h3>Contact:</h3>
-    <p>E-mail: <a href="mailto:adam.dvorak111@gmail.com">adam.dvorak111@gmail.com</a></p>
-    <p>Number: +420 777 596 600</p>
+<div class="grid">
+  <div class="card">
+    <h4>Phase-Field Method</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="128om.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">
+      More details: <a href="BakaPrezentace1 (1).pdf" target="_blank">Omega PDF</a> |
+      <a href="https://dspace.cuni.cz/handle/20.500.11956/213577" target="_blank">Master's thesis</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h4>LES - WALE Model</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="LES_WALE_Torus_Vorticity.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">More details: <a href="LES_WALE_model.pdf" target="_blank">LES PDF</a></p>
+  </div>
+
+  <div class="card">
+    <h4>Level-Set Method</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="FunnelSPDens.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">More details: <a href="Levelset.pdf" target="_blank">Level-Set PDF</a></p>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h4>FSI - Monolithic Method</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="FSI_1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">More details: <a href="FSI.pdf" target="_blank">FSI PDF</a></p>
+  </div>
+
+  <div class="card">
+    <h4>Boiling of Korteweg type fluid</h4>
+    <div class="media">
+      <video controls muted playsinline preload="metadata">
+        <source src="Boilbig1.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<p class="year">Theses and other works</p>
+<p>2026 - Master's thesis, Modelling and numerical simulation of the athermal ω phase in titanium alloys <a href="https://dspace.cuni.cz/handle/20.500.11956/213577" target="_blank">dspace.cuni.cz</a>.</p>
+<p>2024 - Bachelor thesis, Phase-field modeling of metastable alloys <a href="BacherolThesisAdamDvorak (2).pdf" target="_blank">BachelorThesis.pdf</a>.</p>
+<p>2023 - Stochastic Differential Equation and Portfolio Optimization <a href="StochasticModels (5).pdf" target="_blank">SDE.pdf</a>.</p>
+<p>2022 - Student faculty grant, Stochastic Thermodynamics <a href="ProjektSFG (1).pdf" target="_blank">SFG.pdf</a>.</p>
+
+<h3>Contact</h3>
+<p>E-mail: <a href="mailto:adam.dvorak111@gmail.com">adam.dvorak111@gmail.com</a></p>
+<p>Number: +420 777 596 600</p>
 
 </body>
 </html>
